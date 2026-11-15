@@ -1,5 +1,5 @@
 library(tidyverse)
-setwd ("gpfs1/home/m/a/mabraha3/projects/eco_genomics_2026/population_genomics/mydata")
+setwd ("/gpfs1/home/m/a/mabraha3/projects/eco_genomics_2026/population_genomics/mydata")
 OUTDIR="/gpfs1/home/m/a/mabraha3/projects/eco_genomics_2026/population_genomics/homework2"
 
 
@@ -126,7 +126,7 @@ read_q <- function(K) {
 
 # map_dfr() runs read_q() for each K and binds the results together row-wise
 # (change 2:5 to look at other values of K)
-q_all <- map_dfr(1:5, read_q) %>%
+q_all <- map_dfr(1:9, read_q) %>%
   left_join(meta, by = "ID") %>%
   # order sites north to south, as in the PCA plots
   mutate(Site = fct_reorder(Site, -Latitude),
