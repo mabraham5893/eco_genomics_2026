@@ -33,9 +33,6 @@ pve_plot <- ggplot(pve, aes(PC, pve)) +
   theme_bw()
 pve_plot
 
-ggsave(pve_plot, file=paste0(OUTDIR, "/variance_0.5.png"), width = 6, height = 4)
-
-
 ###PCA PLOT
 
 meta <- read_csv("sample_metadata.csv")
@@ -71,6 +68,7 @@ lat_plot <- pca %>%
   labs(x = "Latitude (°N)", y = "PC score", colour = "Site (north to south)") +
   theme_bw()+
   coord_flip()
+lat_plot
 
 # ggsave(lat_plot, file = paste0(OUTDIR, "/Lg_0.5_pca_latitude.png"), width = 8, height = 6)
 
