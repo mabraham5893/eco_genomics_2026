@@ -1,0 +1,1 @@
+/var/spool/slurm/d/job6970357/slurm_script: line 16: /gpfs1/home/m/a/mabraha3/projects/eco_genomics_2026/group_project_data/baypass: Is a directory

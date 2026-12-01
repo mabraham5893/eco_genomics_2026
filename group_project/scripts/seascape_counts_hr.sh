@@ -10,11 +10,11 @@
 #SBATCH --mail-type=ALL
 #SBATCH --mail-user=mabraha3@uvm.edu
 
-cd /gpfs1/home/m/a/mabraha3/projects/eco_genomics_2026/group_project/data
-DIR=/gpfs1/home/m/a/mabraha3/projects/eco_genomics_2026/group_project/data
+cd /gpfs1/home/m/a/mabraha3/projects/eco_genomics_2026/group_project_data
+DIR=/gpfs1/home/m/a/mabraha3/projects/eco_genomics_2026/group_project_data
 LGVCF=Lottia_gigantea_pl_flt3.renamed.vcf.gz
 SPVCF=Urchin_all_filtered.vcf.gz
-HRVCF=Haliotis_rufescens_filt3.contigremoved3.nohop.vcf.gz
+HRVCF=Haliotis_rufescens_filt3.contigremoved3.vcf.gz
 
 module load gcc
 module load vcftools
@@ -43,11 +43,10 @@ module load vcftools
 
 # Abalone
 
-for pop in $(cut -f2 hr_popmap.txt | sort -u); do
   vcftools --gzvcf ${HRVCF} \
-    --keep hr_pops/${pop}.txt \
+    --keep hr_pops/BOD.txt \
     --min-alleles 2 --max-alleles 2 \
     --counts2 \
-    --out baypass/hr_counts/${pop} \
-    2> baypass/hr_counts/${pop}.counts.log
+    --out baypass/hr_counts/BOD \
+    2> baypass/hr_counts/BOD.counts.log
 done

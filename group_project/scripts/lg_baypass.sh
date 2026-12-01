@@ -10,7 +10,7 @@
 #SBATCH -e errors_%A_%a.txt
 #SBATCH -o output_%A_%a.txt
 
-BAYPASS=/gpfs1/home/m/a/mabraha3/projects/eco_genomics_2026/group_project/data/baypass
+BAYPASS=/gpfs1/home/m/a/mabraha3/projects/eco_genomics_2026/group_project_data/baypass
 
 $BAYPASS \
   -gfile lg.baypass.geno \
